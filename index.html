@@ -425,5 +425,55 @@ document.getElementById('textOut').textContent='Characters: '+t.length+' | Words
 </script>
 <!-- ARYAN DAILY TOOLS END -->
 
+
+<style>
+#extra-tools{max-width:1000px;margin:40px auto;padding:20px 14px}
+#extra-tools h2{text-align:center;color:#00ff88}
+.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px}
+.extra-card{background:#07130e;border:1px solid #00ff8855;border-radius:13px;padding:18px}
+.extra-card h3{color:#00ff88;margin-bottom:12px}
+.extra-card input,.extra-card select{width:100%;padding:11px;margin:6px 0;background:#020806;color:white;border:1px solid #00ff8877;border-radius:6px}
+.extra-card button{background:#00ff88;color:#001b0c;border:0;border-radius:6px;padding:10px;margin:5px 2px;cursor:pointer}
+.extra-result{color:#00ff88;margin-top:12px;overflow-wrap:anywhere}
+</style>
+<section id="extra-tools">
+<h2>MORE FREE ONLINE TOOLS</h2>
+<p style="text-align:center;color:#8ab99e">Useful tools for everyone</p>
+<div class="extra-grid">
+<div class="extra-card"><h3>GST Calculator</h3>
+<input id="gstAmount" type="number" placeholder="Amount ₹">
+<select id="gstRate"><option>5</option><option>12</option><option selected>18</option><option>28</option></select>
+<button onclick="extraGST()">Calculate</button><div id="gstResult" class="extra-result"></div></div>
+<div class="extra-card"><h3>Discount Calculator</h3>
+<input id="discountPrice" type="number" placeholder="Original price ₹">
+<input id="discountRate" type="number" placeholder="Discount %" min="0" max="100">
+<button onclick="extraDiscount()">Calculate</button><div id="discountResult" class="extra-result"></div></div>
+<div class="extra-card"><h3>Unit Converter</h3>
+<input id="unitValue" type="number" placeholder="Enter value">
+<select id="unitType"><option value="km-m">KM to Metre</option><option value="m-km">Metre to KM</option><option value="kg-g">KG to Gram</option><option value="g-kg">Gram to KG</option><option value="cm-m">CM to Metre</option><option value="m-cm">Metre to CM</option><option value="mile-km">Mile to KM</option><option value="c-f">Celsius to Fahrenheit</option></select>
+<button onclick="extraUnit()">Convert</button><div id="unitResult" class="extra-result"></div></div>
+<div class="extra-card"><h3>Date Difference</h3>
+<input id="dateOne" type="date"><input id="dateTwo" type="date">
+<button onclick="extraDate()">Calculate</button><div id="dateResult" class="extra-result"></div></div>
+<div class="extra-card"><h3>Password Generator</h3>
+<input id="passLength" type="number" min="8" max="64" value="16">
+<button onclick="extraPassword()">Generate</button><button onclick="extraCopyPassword()">Copy</button><div id="passwordResult" class="extra-result"></div></div>
+<div class="extra-card"><h3>Text Case Converter</h3>
+<input id="caseText" placeholder="Enter your text">
+<button onclick="extraCase('upper')">UPPERCASE</button><button onclick="extraCase('lower')">lowercase</button><button onclick="extraCase('title')">Title Case</button>
+<div id="caseResult" class="extra-result"></div></div>
+</div></section>
+<script>
+function extraGST(){let a=Number(document.getElementById('gstAmount').value),r=Number(document.getElementById('gstRate').value),o=document.getElementById('gstResult');if(document.getElementById('gstAmount').value===''||!Number.isFinite(a)||a<0){o.textContent='Enter valid amount';return;}o.textContent='GST: ₹'+(a*r/100).toFixed(2)+' | Total: ₹'+(a*(1+r/100)).toFixed(2);}
+function extraDiscount(){let p=Number(document.getElementById('discountPrice').value),r=Number(document.getElementById('discountRate').value),o=document.getElementById('discountResult');if(document.getElementById('discountPrice').value===''||document.getElementById('discountRate').value===''||p<0||r<0||r>100){o.textContent='Enter valid price and discount (0–100)';return;}o.textContent='You save ₹'+(p*r/100).toFixed(2)+' | Final ₹'+(p*(1-r/100)).toFixed(2);}
+function extraUnit(){let v=Number(document.getElementById('unitValue').value),t=document.getElementById('unitType').value,o=document.getElementById('unitResult');if(document.getElementById('unitValue').value===''||!Number.isFinite(v)){o.textContent='Enter valid number';return;}let m={'km-m':[1000,'m'],'m-km':[.001,'km'],'kg-g':[1000,'g'],'g-kg':[.001,'kg'],'cm-m':[.01,'m'],'m-cm':[100,'cm'],'mile-km':[1.609344,'km']};o.textContent=t==='c-f'?((v*9/5)+32).toFixed(2)+' °F':(v*m[t][0])+' '+m[t][1];}
+function extraDate(){let a=document.getElementById('dateOne').value,b=document.getElementById('dateTwo').value,o=document.getElementById('dateResult');if(!a||!b){o.textContent='Select both dates';return;}o.textContent=Math.abs(Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/86400000+' days difference';}
+function extraPassword(){let n=Number(document.getElementById('passLength').value),o=document.getElementById('passwordResult');if(!Number.isInteger(n)||n<8||n>64){o.textContent='Choose length 8–64';return;}let c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*',a=new Uint32Array(n);crypto.getRandomValues(a);o.textContent=Array.from(a,x=>c[x%c.length]).join('');}
+function extraCopyPassword(){let t=document.getElementById('passwordResult').textContent;if(!t)return;navigator.clipboard?.writeText(t).then(()=>alert('Copied')).catch(()=>alert('Copy unavailable'));}
+function extraCase(t){let s=document.getElementById('caseText').value;if(t==='upper')s=s.toUpperCase();if(t==='lower')s=s.toLowerCase();if(t==='title')s=s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());document.getElementById('caseResult').textContent=s||'Enter text first';}
+</script>
+<!-- ARYAN EXTRA TOOLS START -->
+<!-- ARYAN EXTRA TOOLS END -->
+
 </body>
 </html>
