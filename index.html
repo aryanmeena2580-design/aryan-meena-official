@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARYAN MEENA | CYBER WORLD</title>
+<meta name="description" content="Welcome to Aryan Meena's futuristic digital world.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#00ff88;--bg:#030807}
+body{background:var(--bg);color:#d8ffe9;font-family:Consolas,monospace;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(rgba(0,255,136,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,.045) 1px,transparent 1px);background-size:35px 35px}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #00ff8840}
+.logo{color:var(--green);font-size:20px;font-weight:bold;letter-spacing:3px}
+.status{color:var(--green);font-size:12px}
+main{max-width:1050px;margin:auto;padding:65px 22px}
+.hero{text-align:center;padding:25px 0 65px}
+.photo{width:155px;height:155px;border:2px solid var(--green);border-radius:50%;object-fit:cover;box-shadow:0 0 35px #00ff8866;margin-bottom:25px}
+h1{font-size:clamp(32px,7vw,65px);color:var(--green);text-shadow:0 0 22px #00ff8877}
+.sub{color:#8cbaa1;margin:14px 0}
+.tag{display:inline-block;border:1px solid var(--green);padding:10px 18px;color:var(--green);margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:25px 0 55px}
+.card{border:1px solid #00ff8840;background:#07130e;padding:23px;border-radius:12px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--green);box-shadow:0 0 25px #00ff8825}
+h2{color:var(--green);font-size:19px;margin-bottom:14px}
+p{line-height:1.7;color:#a8cbb6}
+button{background:transparent;border:1px solid var(--green);color:var(--green);padding:11px 16px;margin-top:14px;font:inherit;cursor:pointer;border-radius:5px}
+button:hover{background:var(--green);color:#001a0d}
+input{width:100%;padding:12px;background:#020604;color:var(--green);border:1px solid #00ff8877;margin-top:12px;font:inherit}
+#terminal{background:#010402;border:1px solid #00ff8866;padding:18px;border-radius:8px;min-height:130px;color:var(--green);line-height:1.8;overflow-wrap:anywhere}
+#reply{color:var(--green);margin-top:12px;min-height:25px}
+footer{text-align:center;padding:30px;border-top:1px solid #00ff8833;color:#638b73;font-size:12px}
+section{margin-bottom:48px}
+.small{font-size:12px;color:#6f9b80}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ARYAN.exe</div>
+<div class="status">● SYSTEM ONLINE</div>
+</header>
+<main>
+<div class="hero">
+<img class="photo" src="assets/aryan.png" alt="Aryan Meena" onerror="this.style.display='none'">
+<h1>ARYAN MEENA</h1>
+<div class="sub">WELCOME TO MY DIGITAL UNIVERSE</div>
+<div class="tag">[ FUTURE IS BEING BUILT ]</div>
+<p style="margin-top:20px">A curious mind. A digital explorer. A creator.</p>
+</div>
+
+<section>
+<h2>// LIVE SYSTEM</h2>
+<div class="grid">
+<div class="card"><p>LOCAL TIME</p><h2 id="clock">--:--:--</h2><p id="date"></p></div>
+<div class="card"><p>NETWORK STATUS</p><h2>ONLINE</h2><p>Digital world initialized.</p></div>
+<div class="card"><p>IDENTITY</p><h2>ARYAN</h2><p>Independent creator mode.</p></div>
+</div>
+</section>
+
+<section>
+<h2>// DIGITAL COMMAND CENTER</h2>
+<div class="card">
+<div id="terminal">> Initializing Aryan system...<br>> Security scan complete.<br>> Welcome, visitor. Type a command below.</div>
+<input id="cmd" placeholder="Try: help, about, time, secret">
+<button onclick="runCommand()">EXECUTE COMMAND</button>
+</div>
+</section>
+
+<section>
+<h2>// EXPLORE MY WORLD</h2>
+<div class="grid">
+<div class="card"><h2>01 / ABOUT</h2><p>I'm Aryan Meena. This is my personal digital space where ideas become projects.</p></div>
+<div class="card"><h2>02 / KIM PROJECT</h2><p>A social app concept I'm working to build. More updates coming soon.</p></div>
+<div class="card"><h2>03 / MY VISION</h2><p>Learn, create, experiment and build something meaningful for the future.</p></div>
+</div>
+</section>
+
+<section>
+<h2>// AI-STYLE DIGITAL ASSISTANT</h2>
+<div class="card">
+<p>Ask this demo assistant something about this website.</p>
+<input id="question" placeholder="Type: Who is Aryan?">
+<button onclick="askAI()">SEND MESSAGE</button>
+<div id="reply"></div>
+<p class="small">Demo assistant: replies are predefined, not connected to a live AI service.</p>
+</div>
+</section>
+
+<section>
+<h2>// SECRET VAULT</h2>
+<div class="card">
+<p>A little mystery is waiting behind this door.</p>
+<input id="password" type="password" placeholder="Enter secret code">
+<button onclick="unlock()">UNLOCK VAULT</button>
+<div id="vault" style="margin-top:15px;color:var(--green)"></div>
+<p class="small">Fun demo only. This is not real password security.</p>
+</div>
+</section>
+
+<section>
+<h2>// MYSTERY CHALLENGE</h2>
+<div class="card">
+<p>What has keys but cannot open a lock?</p>
+<button onclick="document.getElementById('puzzle').textContent='Correct answer: A keyboard! You cracked it.'">Reveal Answer</button>
+<div id="puzzle" style="margin-top:12px;color:var(--green)"></div>
+</div>
+</section>
+</main>
+<footer>
+<p>© <span id="year"></span> ARYAN MEENA • DIGITAL WORLD</p>
+<p style="margin-top:8px">BUILT WITH CURIOSITY & CODE</p>
+</footer>
+<script>
+function tick(){
+let d=new Date();
+document.getElementById('clock').textContent=d.toLocaleTimeString();
+document.getElementById('date').textContent=d.toDateString();
+}
+tick();setInterval(tick,1000);
+document.getElementById('year').textContent=new Date().getFullYear();
+function runCommand(){
+let c=document.getElementById('cmd').value.trim().toLowerCase();
+let out={
+help:'Available commands: help, about, time, secret',
+about:'Aryan Meena — creator and digital explorer.',
+time:'Current time: '+new Date().toLocaleTimeString(),
+secret:'You found the hidden command. Keep exploring!'
+};
+document.getElementById('terminal').innerHTML+=' <br>> '+c+'<br>> '+(out[c]||'Command not found. Type help.');
+document.getElementById('cmd').value='';
+}
+function askAI(){
+let q=document.getElementById('question').value.toLowerCase();
+let a=q.includes('who')||q.includes('aryan')?'Aryan Meena is the creator of this digital website.':q.includes('kim')?'KIM is a social app project concept.':'Hello! Welcome to Aryan Meena Digital World.';
+document.getElementById('reply').textContent='> '+a;
+}
+function unlock(){
+let p=document.getElementById('password').value;
+document.getElementById('vault').textContent=p==='ARYAN2026'?'ACCESS GRANTED. Welcome to the secret zone!':'ACCESS DENIED. Hint: ARYAN2026';
+}
+</script>
+
+<style>
+#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.25;pointer-events:none}
+.universe{border:1px solid #00ff88;background:#04110bd9;padding:25px;border-radius:15px;margin:25px 0;box-shadow:0 0 25px #00ff8820}
+.holo{width:170px;height:170px;margin:20px auto;border:2px solid #00ff88;border-radius:50%;display:grid;place-items:center;color:#00ff88;font-size:24px;font-weight:bold;box-shadow:0 0 30px #00ff88;animation:spin 9s linear infinite,glow 2s infinite alternate}
+@keyframes spin{to{transform:rotateY(360deg) rotateZ(360deg)}}
+@keyframes glow{to{box-shadow:0 0 55px #00ff88}}
+.globe{width:170px;height:170px;border-radius:50%;margin:20px auto;background:radial-gradient(circle at 35% 30%,#68ffc1,#08794c 35%,#001d12 72%);box-shadow:inset -20px -10px 35px #000,0 0 35px #00ff8877;position:relative;animation:spin 12s linear infinite}
+.globe:after{content:"";position:absolute;inset:15px -10px;border:1px solid #8dffcc;border-radius:50%;transform:rotate(45deg)}
+.dna{height:120px;display:flex;justify-content:center;align-items:center;gap:7px}
+.dna i{width:5px;height:30px;background:#00ff88;border-radius:8px;animation:dna 1s infinite alternate}
+.dna i:nth-child(3n){animation-delay:.3s}.dna i:nth-child(2n){animation-delay:.6s}
+@keyframes dna{to{height:95px;opacity:.3}}
+</style>
+<canvas id="matrix"></canvas>
+<section class="universe">
+<h2>// HOLOGRAM IDENTITY</h2>
+<div class="holo">AM</div>
+<center><h2>ARYAN MEENA</h2><p> DIGITAL IDENTITY • CLASS: CREATOR</p></center>
+</section>
+<section class="universe">
+<h2>// DIGITAL DNA</h2>
+<div class="dna" id="dna"></div>
+<center><p>UNIQUE DIGITAL SIGNATURE</p><p id="signature"></p></center>
+</section>
+<section class="universe">
+<h2>// CYBER GLOBE</h2>
+<div class="globe"></div>
+<center><p>YOUR DIGITAL UNIVERSE</p></center>
+</section>
+<section class="universe">
+<h2>// SECRET EASTER EGG</h2>
+<p>Keyboard par A, R, Y, A, N dabao...</p>
+<div id="egg" style="color:#00ff88;margin-top:15px">Waiting for secret sequence...</div>
+</section>
+<script>
+const canvas=document.getElementById('matrix'),ctx=canvas.getContext('2d');
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();addEventListener('resize',resize);
+let cols=Math.floor(canvas.width/17),drops=Array(cols).fill(1);
+function rain(){
+ctx.fillStyle='rgba(3,8,7,.10)';ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle='#00ff88';ctx.font='15px monospace';
+drops.forEach((y,i)=>{ctx.fillText(Math.random()>.5?'1':'0',i*17,y*17);if(y*17>canvas.height&&Math.random()>.975)drops[i]=0;drops[i]++});
+requestAnimationFrame(rain);
+}rain();
+document.getElementById('dna').innerHTML=Array.from({length:22},()=>'<i></i>').join('');
+document.getElementById('signature').textContent='AM-'+Math.random().toString(36).slice(2,10).toUpperCase();
+let seq='',target='ARYAN';
+addEventListener('keydown',e=>{
+if(e.key.length===1){
+seq=(seq+e.key.toUpperCase()).slice(-5);
+if(seq===target)document.getElementById('egg').textContent='SECRET UNLOCKED: Welcome, Aryan! You discovered the hidden universe.';
+}
+});
+</script>
+
+
+<!-- ARYAN FUTURE CONTROL ROOM START -->
+<style>
+#future-room{margin:35px 0;padding:25px 18px;border:1px solid #00ff88;border-radius:18px;background:radial-gradient(ellipse at top,#103c29,#020906 70%);box-shadow:0 0 35px #00ff8820;overflow:hidden}
+#future-room h2{text-align:center;color:#00ff88;letter-spacing:2px}
+.fr-sub{text-align:center;color:#8ab99e;margin:10px 0 25px}
+.fr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.fr-card{padding:18px;border:1px solid #00ff8855;border-radius:12px;background:#03100bdc;text-align:center}
+.fr-card h3{color:#00ff88;margin-bottom:12px}
+#reactor{width:125px;height:125px;margin:12px auto;border:3px double #00ff88;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#00ff88;box-shadow:0 0 20px #00ff88;transition:.4s}
+#reactor.active{transform:rotate(180deg) scale(1.12);box-shadow:0 0 55px #00ff88;background:#00ff881c}
+#energy{height:12px;background:#183526;border-radius:20px;margin:15px 0;overflow:hidden}
+#energybar{height:100%;width:75%;background:#00ff88;box-shadow:0 0 12px #00ff88;transition:width .5s}
+#mission-result{color:#00ff88;min-height:25px;margin-top:12px}
+#mission-number{font-size:35px;color:#00ff88;margin:12px}
+.fr-btn{padding:10px 15px;background:#00ff88;color:#001b0c;border:0;border-radius:7px;font-weight:bold;cursor:pointer;margin:5px}
+.fr-btn:hover{filter:brightness(1.2);transform:scale(1.04)}
+.fr-stat{font-size:25px;color:#00ff88}
+</style>
+<section id="future-room">
+<h2>✦ FUTURE CONTROL ROOM ✦</h2>
+<p class="fr-sub">ARYAN MEENA • PERSONAL DIGITAL UNIVERSE</p>
+<div class="fr-grid">
+<div class="fr-card">
+<h3>CORE REACTOR</h3>
+<div id="reactor">AM</div>
+<p id="reactor-status">Reactor standby</p>
+<button class="fr-btn" onclick="frReactor()">ACTIVATE</button>
+</div>
+<div class="fr-card">
+<h3>SYSTEM ENERGY</h3>
+<div class="fr-stat" id="fr-percent">75%</div>
+<div id="energy"><div id="energybar"></div></div>
+<p>Demo energy level</p>
+<button class="fr-btn" onclick="frEnergy()">BOOST ENERGY</button>
+</div>
+<div class="fr-card">
+<h3>VISITOR MISSION</h3>
+<p>Find the secret number between 1 and 5.</p>
+<div id="mission-number">?</div>
+<button class="fr-btn" onclick="frMission()">START MISSION</button>
+<div id="mission-result"></div>
+</div>
+<div class="fr-card">
+<h3>DIGITAL IDENTITY</h3>
+<div class="fr-stat">ARYAN.exe</div>
+<p>Creator • Explorer • Dreamer</p>
+<p style="margin-top:12px">Future belongs to builders.</p>
+</div>
+</div>
+</section>
+<script>
+let frOn=false,frPower=75,frSecret=Math.floor(Math.random()*5)+1;
+function frReactor(){
+frOn=!frOn;
+document.getElementById('reactor').classList.toggle('active',frOn);
+document.getElementById('reactor-status').textContent=frOn?'REACTOR ONLINE':'Reactor standby';
+}
+function frEnergy(){
+frPower=Math.min(100,frPower+5);
+document.getElementById('fr-percent').textContent=frPower+'%';
+document.getElementById('energybar').style.width=frPower+'%';
+if(frPower===100)document.getElementById('fr-percent').textContent='100% MAX';
+}
+function frMission(){
+let guess=prompt('Enter a number from 1 to 5');
+if(guess===null)return;
+let n=Number(guess);
+let result=document.getElementById('mission-result');
+if(!Number.isInteger(n)||n<1||n>5)result.textContent='Enter a valid number from 1 to 5.';
+else if(n===frSecret){result.textContent='MISSION COMPLETE! You cracked the code!';frSecret=Math.floor(Math.random()*5)+1;}
+else result.textContent=n<frSecret?'Too low! Try again.':'Too high! Try again.';
+}
+</script>
+<!-- ARYAN FUTURE CONTROL ROOM END -->
+
+
+<!-- ARYAN GOOGLE SEARCH START -->
+<style>
+#aryan-search{max-width:750px;margin:55px auto;padding:30px 18px;text-align:center;border:1px solid #00ff8855;border-radius:20px;background:linear-gradient(145deg,#071b11,#020806);box-shadow:0 0 30px #00ff8818}
+#aryan-search .search-logo{font: bold clamp(35px,8vw,55px) Arial,sans-serif;letter-spacing:-3px;margin:8px 0 18px}
+#aryan-search .search-logo span:nth-child(1){color:#4285f4}
+#aryan-search .search-logo span:nth-child(2){color:#ea4335}
+#aryan-search .search-logo span:nth-child(3){color:#fbbc05}
+#aryan-search .search-logo span:nth-child(4){color:#4285f4}
+#aryan-search .search-logo span:nth-child(5){color:#34a853}
+#aryan-search .search-logo span:nth-child(6){color:#ea4335}
+#aryan-search .search-input{width:100%;padding:16px 20px;border:1px solid #00ff8877;border-radius:40px;background:#020a06;color:white;font-size:16px;outline:none}
+#aryan-search .search-input:focus{box-shadow:0 0 18px #00ff8844}
+#aryan-search .search-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:17px}
+#aryan-search .search-actions button{border:1px solid #00ff88;border-radius:25px;padding:11px 18px;background:#092016;color:#00ff88;cursor:pointer}
+#aryan-search .search-actions button:hover{background:#00ff88;color:#001b0c}
+#aryan-search .search-note{font-size:12px;color:#86b99a;margin-top:20px}
+</style>
+
+<section id="aryan-search">
+<div class="search-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+<h2 style="color:#00ff88;margin-bottom:15px">ARYAN SEARCH</h2>
+<form id="aryanSearchForm" action="https://www.google.com/search" method="GET" target="_blank">
+<input class="search-input" id="aryanSearchInput" type="search" name="q" placeholder="Search anything on Google..." autocomplete="off" required>
+<div class="search-actions">
+<button type="submit">🔍 Google Search</button>
+<button type="button" onclick="aryanSearchType('isch')">🖼 Images</button>
+<button type="button" onclick="aryanSearchType('vid')">▶ Videos</button>
+<button type="button" onclick="aryanVoiceSearch()">🎤 Voice Search</button>
+</div>
+</form>
+<p class="search-note">Powered by Google Search • Created for Aryan Meena's Digital World</p>
+</section>
+<script>
+function aryanSearchType(type){
+ const input=document.getElementById('aryanSearchInput');
+ if(!input.value.trim()){input.focus();return;}
+ const url='https://www.google.com/search?q='+encodeURIComponent(input.value.trim())+'&tbm='+type;
+ window.open(url,'_blank','noopener');
+}
+function aryanVoiceSearch(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){alert('Voice search is not supported in this browser.');return;}
+ const recognition=new Speech();
+ recognition.lang='hi-IN';
+ recognition.onresult=e=>{
+ document.getElementById('aryanSearchInput').value=e.results[0][0].transcript;
+ document.getElementById('aryanSearchForm').requestSubmit();
+ };
+ recognition.start();
+}
+</script>
+<!-- ARYAN GOOGLE SEARCH END -->
+
+</body>
+</html>
