@@ -326,5 +326,104 @@ function aryanVoiceSearch(){
 </script>
 <!-- ARYAN GOOGLE SEARCH END -->
 
+
+<style>
+#daily-tools{max-width:1000px;margin:45px auto;padding:22px 14px}
+#daily-tools h2{text-align:center;color:#00ff88;margin-bottom:10px}
+.tools-intro{text-align:center;color:#8ab99e;margin-bottom:25px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.tool-box{background:#07130e;border:1px solid #00ff8855;border-radius:13px;padding:18px}
+.tool-box h3{color:#00ff88;margin-bottom:12px}
+.tool-box input,.tool-box textarea{width:100%;padding:11px;margin:6px 0;background:#020806;color:white;border:1px solid #00ff8877;border-radius:6px}
+.tool-box button{background:#00ff88;color:#001b0c;border:0;border-radius:6px;padding:10px 13px;margin:5px 3px;cursor:pointer}
+.tool-output{color:#00ff88;margin-top:12px;overflow-wrap:anywhere;min-height:22px}
+.tool-box img{max-width:100%;margin-top:12px;background:white;padding:8px}
+</style>
+<section id="daily-tools">
+<h2>ARYAN ONLINE TOOLS</h2>
+<p class="tools-intro">Useful tools for everyday work — free to use</p>
+<div class="tool-grid">
+<div class="tool-box">
+<h3>🧮 Calculator</h3>
+<input id="calcInput" placeholder="Example: 25*4+100">
+<button onclick="toolCalc()">Calculate</button>
+<div class="tool-output" id="calcOut"></div>
+</div>
+<div class="tool-box">
+<h3>🎂 Age Calculator</h3>
+<label>Date of birth</label>
+<input id="dob" type="date">
+<button onclick="toolAge()">Calculate Age</button>
+<div class="tool-output" id="ageOut"></div>
+</div>
+<div class="tool-box">
+<h3>💰 EMI Calculator</h3>
+<input id="loanAmount" type="number" placeholder="Loan amount ₹">
+<input id="loanRate" type="number" placeholder="Annual interest rate %">
+<input id="loanMonths" type="number" placeholder="Duration in months">
+<button onclick="toolEMI()">Calculate EMI</button>
+<div class="tool-output" id="emiOut"></div>
+</div>
+<div class="tool-box">
+<h3>📊 Percentage Calculator</h3>
+<input id="part" type="number" placeholder="Your number">
+<input id="total" type="number" placeholder="Total number">
+<button onclick="toolPercent()">Calculate %</button>
+<div class="tool-output" id="percentOut"></div>
+</div>
+<div class="tool-box">
+<h3>🔳 QR Code Generator</h3>
+<input id="qrText" placeholder="Enter text or website URL">
+<button onclick="toolQR()">Generate QR</button>
+<div id="qrOut" class="tool-output"></div>
+</div>
+<div class="tool-box">
+<h3>📝 Text Counter</h3>
+<textarea id="textInput" rows="4" placeholder="Write or paste your text..."></textarea>
+<button onclick="toolText()">Count Text</button>
+<div id="textOut" class="tool-output"></div>
+</div>
+</div>
+</section>
+<script>
+function toolCalc(){
+let x=document.getElementById('calcInput').value.trim();
+if(!/^[0-9+\-*/().%\s]+$/.test(x)){document.getElementById('calcOut').textContent='Enter a valid arithmetic expression.';return;}
+try{let v=Function('"use strict";return ('+x+')')();document.getElementById('calcOut').textContent=Number.isFinite(v)?'Result: '+v:'Invalid calculation';}catch(e){document.getElementById('calcOut').textContent='Invalid calculation';}
+}
+function toolAge(){
+let v=document.getElementById('dob').value,o=document.getElementById('ageOut');
+if(!v){o.textContent='Select your date of birth.';return;}
+let b=new Date(v+'T00:00:00'),n=new Date();
+if(b>n){o.textContent='Date cannot be in the future.';return;}
+let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();
+if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate();}
+if(m<0){y--;m+=12;}
+o.textContent=y+' years, '+m+' months, '+d+' days';
+}
+function toolEMI(){
+let P=+document.getElementById('loanAmount').value,r=+document.getElementById('loanRate').value/1200,n=+document.getElementById('loanMonths').value,o=document.getElementById('emiOut');
+if(!(P>0)||r<0||!(n>0)||!Number.isInteger(n)){o.textContent='Enter valid amount, rate and whole months.';return;}
+let e=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+o.textContent='Monthly EMI: ₹'+e.toFixed(2)+' | Total: ₹'+(e*n).toFixed(2);
+}
+function toolPercent(){
+let a=document.getElementById('part').value,b=document.getElementById('total').value,o=document.getElementById('percentOut');
+if(a===''||!(+b>0)){o.textContent='Enter valid numbers; total must be above zero.';return;}
+o.textContent=((+a/+b)*100).toFixed(2)+'%';
+}
+function toolQR(){
+let t=document.getElementById('qrText').value.trim(),o=document.getElementById('qrOut');
+if(!t){o.textContent='Enter text or a URL.';return;}
+let img=document.createElement('img');img.alt='Generated QR Code';img.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(t);
+o.replaceChildren(img);
+}
+function toolText(){
+let t=document.getElementById('textInput').value;
+document.getElementById('textOut').textContent='Characters: '+t.length+' | Words: '+(t.trim()?t.trim().split(/\s+/).length:0)+' | Lines: '+(t?t.split(/\n/).length:0);
+}
+</script>
+<!-- ARYAN DAILY TOOLS END -->
+
 </body>
 </html>
