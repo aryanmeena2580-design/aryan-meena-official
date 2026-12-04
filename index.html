@@ -475,5 +475,120 @@ function extraCase(t){let s=document.getElementById('caseText').value;if(t==='up
 <!-- ARYAN EXTRA TOOLS START -->
 <!-- ARYAN EXTRA TOOLS END -->
 
+
+<style>
+#pdf-tools{max-width:1000px;margin:40px auto;padding:20px 14px}
+#pdf-tools h2{text-align:center;color:#00ff88}
+.pdf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px}
+.pdf-card{background:#07130e;border:1px solid #00ff8855;border-radius:13px;padding:18px}
+.pdf-card h3{color:#00ff88;margin-bottom:12px}
+.pdf-card input{width:100%;padding:10px;margin:8px 0;background:#020806;color:white;border:1px solid #00ff8877;border-radius:6px}
+.pdf-card button{background:#00ff88;color:#001b0c;border:0;border-radius:6px;padding:10px;margin:5px 0;cursor:pointer}
+.pdf-result{color:#00ff88;margin-top:10px;overflow-wrap:anywhere}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<section id="pdf-tools">
+<h2>PDF & IMAGE TOOLS</h2>
+<p style="text-align:center;color:#8ab99e">Free document and image utilities</p>
+<div class="pdf-grid">
+<div class="pdf-card">
+<h3>📚 PDF Merger</h3>
+<input id="mergeFiles" type="file" accept="application/pdf" multiple>
+<button onclick="pdfMerge()">Merge PDFs</button>
+<div id="mergeResult" class="pdf-result"></div>
+</div>
+<div class="pdf-card">
+<h3>✂️ PDF Splitter</h3>
+<input id="splitFile" type="file" accept="application/pdf">
+<input id="splitPage" type="number" min="1" placeholder="Page number to extract">
+<button onclick="pdfSplit()">Extract Page</button>
+<div id="splitResult" class="pdf-result"></div>
+</div>
+<div class="pdf-card">
+<h3>🖼️ Image Compressor</h3>
+<input id="compressFile" type="file" accept="image/*">
+<label style="color:#a8cbb6">Quality: <span id="qualityValue">70</span>%</label>
+<input id="quality" type="range" min="10" max="95" value="70" oninput="document.getElementById('qualityValue').textContent=this.value">
+<button onclick="compressImage()">Compress Image</button>
+<div id="compressResult" class="pdf-result"></div>
+</div>
+<div class="pdf-card">
+<h3>📄 Image to PDF</h3>
+<input id="imagePdfFiles" type="file" accept="image/*" multiple>
+<button onclick="imagesToPDF()">Create PDF</button>
+<div id="imagePdfResult" class="pdf-result"></div>
+</div>
+</div>
+</section>
+<script>
+function savePDF(bytes,name){
+let blob=new Blob([bytes],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+async function pdfMerge(){
+let f=[...document.getElementById('mergeFiles').files],o=document.getElementById('mergeResult');
+try{
+if(f.length<2){o.textContent='Select at least two PDF files.';return;}
+if(!window.PDFLib)throw Error('PDF library did not load. Refresh and retry.');
+let out=await PDFLib.PDFDocument.create();
+for(let file of f){let src=await PDFLib.PDFDocument.load(await file.arrayBuffer());let pages=await out.copyPages(src,src.getPageIndices());pages.forEach(x=>out.addPage(x));}
+savePDF(await out.save(),'merged-document.pdf');o.textContent='Merged '+f.length+' PDF files.';
+}catch(e){o.textContent='Error: '+e.message;}
+}
+async function pdfSplit(){
+let f=document.getElementById('splitFile').files[0],n=Number(document.getElementById('splitPage').value),o=document.getElementById('splitResult');
+try{
+if(!f||!Number.isInteger(n)||n<1){o.textContent='Choose a PDF and enter a page number.';return;}
+if(!window.PDFLib)throw Error('PDF library did not load.');
+let src=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+if(n>src.getPageCount())throw Error('Page number exceeds PDF length.');
+let out=await PDFLib.PDFDocument.create(),pages=await out.copyPages(src,[n-1]);out.addPage(pages[0]);
+savePDF(await out.save(),'extracted-page-'+n+'.pdf');o.textContent='Page '+n+' extracted.';
+}catch(e){o.textContent='Error: '+e.message;}
+}
+async function compressImage(){
+let f=document.getElementById('compressFile').files[0],o=document.getElementById('compressResult');
+try{
+if(!f||!f.type.startsWith('image/')){o.textContent='Choose an image first.';return;}
+let img=new Image(),url=URL.createObjectURL(f);
+img.onload=()=>{
+let c=document.createElement('canvas'),max=2000,scale=Math.min(1,max/Math.max(img.width,img.height));
+c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+c.toBlob(blob=>{
+if(!blob){o.textContent='Compression failed.';URL.revokeObjectURL(url);return;}
+let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='compressed-image.jpg';a.click();
+o.textContent='Original: '+(f.size/1024).toFixed(1)+' KB | Compressed: '+(blob.size/1024).toFixed(1)+' KB';
+setTimeout(()=>{URL.revokeObjectURL(url);URL.revokeObjectURL(u)},2000);
+},'image/jpeg',Number(document.getElementById('quality').value)/100);
+};
+img.onerror=()=>{o.textContent='Could not read image.';URL.revokeObjectURL(url)};
+img.src=url;
+}catch(e){o.textContent='Error: '+e.message;}
+}
+async function imagesToPDF(){
+let files=[...document.getElementById('imagePdfFiles').files],o=document.getElementById('imagePdfResult');
+try{
+if(!files.length){o.textContent='Select one or more images.';return;}
+if(!window.jspdf)throw Error('PDF library did not load. Refresh and retry.');
+let {jsPDF}=window.jspdf,doc;
+for(let i=0;i<files.length;i++){
+let f=files[i];if(!f.type.startsWith('image/'))continue;
+let data=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)});
+let img=await new Promise((resolve,reject)=>{let x=new Image();x.onload=()=>resolve(x);x.onerror=reject;x.src=data});
+let w=img.width,h=img.height,orientation=w>h?'landscape':'portrait';
+if(!doc)doc=new jsPDF({orientation,unit:'px',format:[w,h]});
+else doc.addPage([w,h],orientation);
+doc.addImage(data,'JPEG',0,0,w,h);
+}
+if(!doc)throw Error('No supported images selected.');
+doc.save('images-document.pdf');o.textContent='PDF created from '+files.length+' image(s).';
+}catch(e){o.textContent='Error: '+e.message;}
+}
+</script>
+<!-- ARYAN PDF TOOLS START -->
+<!-- ARYAN PDF TOOLS END -->
+
 </body>
 </html>
