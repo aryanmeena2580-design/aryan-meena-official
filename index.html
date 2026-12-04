@@ -590,5 +590,55 @@ doc.save('images-document.pdf');o.textContent='PDF created from '+files.length+'
 <!-- ARYAN PDF TOOLS START -->
 <!-- ARYAN PDF TOOLS END -->
 
+
+<style>
+#productivity{max-width:1000px;margin:40px auto;padding:20px 14px}
+#productivity h2{text-align:center;color:#00ff88}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:20px}
+.prod-card{background:#07130e;border:1px solid #00ff8855;border-radius:13px;padding:18px}
+.prod-card h3{color:#00ff88;margin-bottom:12px}
+.prod-card input,.prod-card textarea{width:100%;padding:10px;margin:6px 0;background:#020806;color:white;border:1px solid #00ff8877;border-radius:6px}
+.prod-card button{background:#00ff88;color:#001b0c;border:0;border-radius:6px;padding:10px;margin:5px 2px;cursor:pointer}
+.prod-out{color:#00ff88;margin-top:12px;overflow-wrap:anywhere}
+</style>
+<section id="productivity">
+<h2>STUDY & PRODUCTIVITY TOOLS</h2>
+<div class="prod-grid">
+<div class="prod-card"><h3>📄 Resume Maker</h3>
+<input id="rName" placeholder="Full name"><input id="rPhone" placeholder="Phone"><input id="rEmail" placeholder="Email"><input id="rEducation" placeholder="Education"><textarea id="rSkills" placeholder="Skills and experience"></textarea>
+<button onclick="makeResume()">Create Resume</button><div id="resumeOut" class="prod-out"></div></div>
+<div class="prod-card"><h3>⌨️ Typing Speed Test</h3>
+<p id="typingText">The quick brown fox jumps over the lazy dog. Practice typing every day to improve your speed.</p>
+<textarea id="typingInput" placeholder="Type the sentence above..." oninput="typingUpdate()"></textarea>
+<button onclick="typingStart()">Start / Reset</button><div id="typingOut" class="prod-out">Press Start to begin.</div></div>
+<div class="prod-card"><h3>✅ To-Do List</h3>
+<input id="todoInput" placeholder="Add a task"><button onclick="addTodo()">Add Task</button><div id="todoList" class="prod-out"></div></div>
+<div class="prod-card"><h3>📝 Notes Maker</h3>
+<textarea id="notesInput" rows="5" placeholder="Write your notes..."></textarea>
+<button onclick="saveNotes()">Save Notes</button><button onclick="loadNotes()">Load Notes</button><div id="notesOut" class="prod-out"></div></div>
+<div class="prod-card"><h3>🔤 Word Counter</h3>
+<textarea id="wordInput" rows="4" placeholder="Paste or type text..." oninput="countWords()"></textarea><div id="wordOut" class="prod-out">Words: 0 | Characters: 0</div></div>
+</div></section>
+<script>
+function makeResume(){
+let name=document.getElementById('rName').value.trim(),phone=document.getElementById('rPhone').value.trim(),email=document.getElementById('rEmail').value.trim(),edu=document.getElementById('rEducation').value.trim(),skills=document.getElementById('rSkills').value.trim(),o=document.getElementById('resumeOut');
+if(!name){o.textContent='Enter your name first.';return;}
+let w=window.open('','_blank');
+if(!w){o.textContent='Allow pop-ups to create your resume.';return;}
+let esc=x=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+w.document.write('<html><head><title>Resume</title><style>body{font:16px Arial;max-width:750px;margin:40px auto;padding:20px;color:#222}h1{color:#176b45}button{padding:10px}</style></head><body><h1>'+esc(name)+'</h1><p>'+esc(phone)+' | '+esc(email)+'</p><hr><h2>Education</h2><p>'+esc(edu)+'</p><h2>Skills & Experience</h2><p>'+esc(skills).replace(/\n/g,'<br>')+'</p><button onclick="print()">Print / Save as PDF</button></body></html>');
+w.document.close();o.textContent='Resume opened. Use Print / Save as PDF.';
+}
+let typingAt=0,typingTimer=null;
+function typingStart(){clearInterval(typingTimer);typingAt=Date.now();document.getElementById('typingInput').value='';document.getElementById('typingOut').textContent='Timer started. Type the sentence.';typingTimer=setInterval(typingUpdate,1000);}
+function typingUpdate(){if(!typingAt)return;let v=document.getElementById('typingInput').value,elapsed=Math.max(1,(Date.now()-typingAt)/60000),words=v.trim()?v.trim().split(/\s+/).length:0,wpm=Math.round(words/elapsed),target=document.getElementById('typingText').textContent,correct=0;for(let i=0;i<Math.min(v.length,target.length);i++)if(v[i]===target[i])correct++;let accuracy=v.length?Math.round(correct/v.length*100):100;document.getElementById('typingOut').textContent='Speed: '+wpm+' WPM | Accuracy: '+accuracy+'%';if(v===target){clearInterval(typingTimer);}}
+function addTodo(){let i=document.getElementById('todoInput'),v=i.value.trim();if(!v)return;let l=document.getElementById('todoList'),row=document.createElement('div'),c=document.createElement('input'),t=document.createElement('span'),b=document.createElement('button');c.type='checkbox';c.style.width='auto';t.textContent=' '+v+' ';b.textContent='Delete';b.onclick=()=>row.remove();row.append(c,t,b);l.append(row);i.value='';}
+function saveNotes(){try{localStorage.setItem('aryanNotes',document.getElementById('notesInput').value);document.getElementById('notesOut').textContent='Notes saved on this device.';}catch(e){document.getElementById('notesOut').textContent='Storage unavailable.';}}
+function loadNotes(){document.getElementById('notesInput').value=localStorage.getItem('aryanNotes')||'';document.getElementById('notesOut').textContent='Notes loaded.';}
+function countWords(){let t=document.getElementById('wordInput').value;document.getElementById('wordOut').textContent='Words: '+(t.trim()?t.trim().split(/\s+/).length:0)+' | Characters: '+t.length;}
+</script>
+<!-- ARYAN PRODUCTIVITY TOOLS START -->
+<!-- ARYAN PRODUCTIVITY TOOLS END -->
+
 </body>
 </html>
